@@ -81,7 +81,7 @@ services:
   # postgres-init). Published on localhost:5433 so dbt and DuckDB on the host can reach the
   # DuckLake catalog; 5433 avoids clashing with a locally installed Postgres.
   postgres:
-    image: postgres:16.15-alpine
+    image: postgres:16.16-alpine
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?set in .env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set in .env}
@@ -100,7 +100,7 @@ services:
 
   # One-shot: creates the DuckLake catalog role + database (idempotent), then exits.
   postgres-init:
-    image: postgres:16.15-alpine
+    image: postgres:16.16-alpine
     environment:
       PGHOST: postgres
       PGUSER: ${POSTGRES_USER:?set in .env}
